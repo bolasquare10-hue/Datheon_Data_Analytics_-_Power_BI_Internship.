@@ -1,0 +1,27 @@
+Total Customers = COUNTROWS(telco_customer_churn)
+
+Churned Customers = CALCULATE([Total Customers], telco_customer_churn[Churn] = "Yes")
+
+Churn Rate % = DIVIDE([Churned Customers], [Total Customers])
+
+Retention Rate % = 1 - [Churn Rate %]
+
+Tenure Cohort =
+SWITCH(
+    TRUE(),
+    telco_customer_churn[tenure] <= 12, "00-12 months",
+    telco_customer_churn[tenure] <= 24, "13-24 months",
+    telco_customer_churn[tenure] <= 36, "25-36 months",
+    telco_customer_churn[tenure] <= 48, "37-48 months",
+    telco_customer_churn[tenure] <= 60, "49-60 months",
+    "61-72 months"
+)
+
+Charge Band =
+SWITCH(
+    TRUE(),
+    telco_customer_churn[MonthlyCharges] < 35, "1. Under 35",
+    telco_customer_churn[MonthlyCharges] < 70, "2. 35 to 69.99",
+    telco_customer_churn[MonthlyCharges] < 90, "3. 70 to 89.99",
+    "4. 90 and above"
+)
